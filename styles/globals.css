@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+/* ─── DESIGN TOKENS ─────────────────────────────────────────── */
+@theme {
+  /* Backgrounds */
+  --color-void:    #0A0A0A;
+  --color-onyx:    #141210;
+  --color-asphalt: #1E1C19;
+  --color-soot:    #272421;
+
+  /* Borders */
+  --color-hairline: #2C2A27;
+  --color-track:    #3A3733;
+  --color-curb:     #4A4844;
+
+  /* Text */
+  --color-chalk:  #F5F0E8;
+  --color-lane:   #D4CFC7;
+  --color-dust:   #7A7269;
+  --color-muted:  #4A4844;
+
+  /* Signal — primary accent (red) */
+  --color-blaze:  #FF1A2E;
+  --color-signal: #FF4757;
+  --color-flush:  #FF8A94;
+  --color-ember:  #2A0308;
+
+  /* Volt — secondary accent (lime) */
+  --color-flash: #DAFF70;
+  --color-volt:  #C8FF3E;
+  --color-lime:  #8FE800;
+  --color-moss:  #1A2A08;
+
+  /* Fonts */
+  --font-display: var(--font-editorial);
+  --font-sans:    var(--font-grotesk);
+  --font-mono:    var(--font-mono-custom);
+
+  /* Spacing scale */
+  --spacing-px: 1px;
+}
+
+/* ─── BASE ───────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background: #FF4757;
+  color: #F5F0E8;
+}
+
+html {
+  background: #0A0A0A;
+  color: #F5F0E8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: auto; /* lenis handles this */
+}
+
+body {
+  background: #0A0A0A;
+  color: #F5F0E8;
+  font-family: var(--font-grotesk), 'Helvetica Neue', Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: #141210; }
+::-webkit-scrollbar-thumb { background: #3A3733; }
+
+/* ─── TYPOGRAPHY ─────────────────────────────────────────────── */
+.font-display { font-family: var(--font-editorial), 'Times New Roman', serif; }
+.font-sans    { font-family: var(--font-grotesk), 'Helvetica Neue', sans-serif; }
+.font-mono    { font-family: var(--font-mono-custom), 'Courier New', monospace; }
+
+/* ─── UTILITY CLASSES ────────────────────────────────────────── */
+.text-chalk  { color: #F5F0E8; }
+.text-lane   { color: #D4CFC7; }
+.text-dust   { color: #7A7269; }
+.text-signal { color: #FF4757; }
+.text-volt   { color: #C8FF3E; }
+
+.bg-void    { background-color: #0A0A0A; }
+.bg-onyx    { background-color: #141210; }
+.bg-asphalt { background-color: #1E1C19; }
+.bg-soot    { background-color: #272421; }
+
+.border-hairline { border-color: #2C2A27; }
+.border-track    { border-color: #3A3733; }
+.border-curb     { border-color: #4A4844; }
+
+/* ─── HERO VIDEO ─────────────────────────────────────────────── */
+.hero-video-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0.15) 0%,
+    rgba(10, 10, 10, 0.05) 40%,
+    rgba(10, 10, 10, 0.4)  80%,
+    rgba(10, 10, 10, 1)   100%
+  );
+}
+
+/* ─── NAV GLASS ──────────────────────────────────────────────── */
+.nav-glass {
+  background: rgba(10, 10, 10, 0);
+  backdrop-filter: blur(0px);
+  border-bottom: 1px solid rgba(44, 42, 39, 0);
+  transition: background 0.5s ease, backdrop-filter 0.5s ease, border-color 0.5s ease;
+}
+
+.nav-glass.scrolled {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid #2C2A27;
+}
+
+/* ─── SIGNAL BUTTON ──────────────────────────────────────────── */
+.btn-signal {
+  background: #FF4757;
+  color: #F5F0E8;
+  border: none;
+  padding: 0.625rem 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+.btn-signal:hover  { background: #FF1A2E; }
+.btn-signal:active { transform: scale(0.98); }
+
+.btn-ghost {
+  background: transparent;
+  color: #F5F0E8;
+  border: 1px solid #3A3733;
+  padding: 0.625rem 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.btn-ghost:hover { border-color: #4A4844; color: #D4CFC7; }
+
+/* ─── SCROLL INDICATOR ───────────────────────────────────────── */
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50%       { opacity: 0.3; transform: translateY(6px); }
+}
+.scroll-indicator { animation: scroll-pulse 2s ease-in-out infinite; }
+
+/* ─── FADE IN ────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.fade-up-delay-1 { animation-delay: 0.15s; }
+.fade-up-delay-2 { animation-delay: 0.3s; }
+.fade-up-delay-3 { animation-delay: 0.5s; }
+.fade-up-delay-4 { animation-delay: 0.7s; }
+
+/* ─── PAGE TRANSITION ────────────────────────────────────────── */
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: pageIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ─── FILTER TABS ────────────────────────────────────────────── */
+.filter-tab {
+  background: transparent;
+  color: #7A7269;
+  border: 1px solid #2C2A27;
+  padding: 0.4rem 1rem;
+  font-family: var(--font-mono-custom);
+  font-size: 0.55rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.filter-tab:hover {
+  border-color: #3A3733;
+  color: #D4CFC7;
+}
+.filter-tab.active {
+  background: #F5F0E8;
+  color: #0A0A0A;
+  border-color: #F5F0E8;
+}
+
+/* ─── MARQUEE ────────────────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 20s linear infinite;
+}
+
+/* ─── MOBILE ─────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hidden-mobile { display: none !important; }
+  .show-mobile   { display: block !important; }
+
+  /* Grid collapses */
+  .grid-mobile-1 {
+    grid-template-columns: 1fr !important;
+  }
+}

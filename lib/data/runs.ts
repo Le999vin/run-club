@@ -1,0 +1,128 @@
+import type { RunEvent, SpecialEvent } from "@/lib/types";
+
+export const WEEKLY_RUNS: RunEvent[] = [
+  {
+    id: "tue-tempo",
+    title: "Tuesday Tempo",
+    type: "tempo",
+    day: "Tuesday",
+    time: "06:30",
+    meetingPoint: "Parc des Bastions, Fontaine de la Réformation",
+    distanceKm: 10,
+    estimatedDurationMin: 55,
+    paceRange: "4:45–5:15/km",
+    difficulty: "intermediate",
+    description:
+      "The week's sharpest effort. We push threshold pace across the Plainpalais loop and up to the Old Town. Expect 2–3 tempo blocks with short recovery jogs. This is where fitness is built.",
+    isRecurring: true,
+    stravaActivityUrl: "https://www.strava.com/activities",
+  },
+  {
+    id: "thu-intervals",
+    title: "Thursday Intervals",
+    type: "intervals",
+    day: "Thursday",
+    time: "06:30",
+    meetingPoint: "Stade des Charmilles, Piste d'athlétisme",
+    distanceKm: 8,
+    estimatedDurationMin: 60,
+    paceRange: "4:00–4:45/km",
+    difficulty: "advanced",
+    description:
+      "Track session at Charmilles. Classic 400m and 800m repeats with full recovery. Bring your spikes or flat-soled trainers. Warm-up and cool-down included. Not for the faint of heart — but deeply rewarding.",
+    isRecurring: true,
+  },
+  {
+    id: "sat-long",
+    title: "Saturday Long Run",
+    type: "long",
+    day: "Saturday",
+    time: "08:00",
+    meetingPoint: "Jet d'Eau, Quai Gustave-Ador",
+    distanceKm: 20,
+    estimatedDurationMin: 110,
+    paceRange: "5:30–6:30/km",
+    difficulty: "all",
+    description:
+      "The cornerstone of the week. We leave the Jet d'Eau, run along the lake to Vésenaz, loop through Cologny, and return via the right bank. Multiple pace groups — no one gets left behind. Café stop optional post-run.",
+    isRecurring: true,
+    stravaActivityUrl: "https://www.strava.com/activities",
+  },
+  {
+    id: "sun-social",
+    title: "Sunday Social",
+    type: "social",
+    day: "Sunday",
+    time: "09:00",
+    meetingPoint: "Bains des Pâquis, Quai du Mont-Blanc",
+    distanceKm: 12,
+    estimatedDurationMin: 75,
+    paceRange: "5:30–7:00/km",
+    difficulty: "beginner",
+    description:
+      "Easy effort, heavy conversation. We run the lake loop at whatever pace keeps the talking alive. Perfect for newcomers. Always ends at the Bains des Pâquis with a coffee and a view.",
+    isRecurring: true,
+  },
+];
+
+export const SPECIAL_EVENTS: SpecialEvent[] = [
+  {
+    id: "escalade-2024",
+    title: "L'Escalade Night Run",
+    type: "social",
+    day: "Saturday",
+    date: "2024-12-07",
+    time: "21:00",
+    meetingPoint: "Place du Bourg-de-Four, Vieille-Ville",
+    distanceKm: 8,
+    estimatedDurationMin: 50,
+    paceRange: "6:00–8:00/km",
+    difficulty: "all",
+    description:
+      "Geneva's most historic night. We run the Old Town ramparts route to celebrate L'Escalade. Costumes encouraged. Marmite chocolat guaranteed after. One of the year's unmissable PACE events.",
+    isRecurring: false,
+    isSpecial: true,
+  },
+  {
+    id: "marathon-relay-2025",
+    title: "Geneva Marathon Relay",
+    type: "long",
+    day: "Sunday",
+    date: "2025-05-04",
+    time: "09:00",
+    meetingPoint: "Palexpo, Route François-Peyrot",
+    distanceKm: 42,
+    estimatedDurationMin: 240,
+    paceRange: "5:00–6:00/km",
+    difficulty: "intermediate",
+    description:
+      "PACE fields a relay team at the Geneva Marathon. Each runner takes one leg (~10km). Team registration opens in February. Last year we placed 3rd in the club relay category.",
+    isRecurring: false,
+    isSpecial: true,
+  },
+  {
+    id: "trail-saleve-2025",
+    title: "Salève Trail Day",
+    type: "long",
+    day: "Saturday",
+    date: "2025-06-14",
+    time: "07:00",
+    meetingPoint: "Téléphérique du Salève, Étrembières",
+    distanceKm: 22,
+    estimatedDurationMin: 180,
+    paceRange: "6:30–9:00/km",
+    difficulty: "advanced",
+    description:
+      "Annual trail day on the Salève. 1200m of elevation gain across limestone ridges with views of the entire Mont Blanc massif. Trail shoes mandatory. This one earns its post-run meal.",
+    isRecurring: false,
+    isSpecial: true,
+  },
+];
+
+export const TYPE_COLORS: Record<string, string> = {
+  tempo: "#FF4757",
+  intervals: "#FF1A2E",
+  long: "#C8FF3E",
+  easy: "#7A7269",
+  social: "#3A3733",
+};
